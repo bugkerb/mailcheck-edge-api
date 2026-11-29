@@ -1,0 +1,14 @@
+name = "mailcheck-edge-api"
+main = "src/worker.js"
+compatibility_date = "2026-01-01"
+workers_dev = true
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/v1/*", "/health", "/openapi.json"]
+
+[vars]
+ALLOW_PUBLIC_DEMO = "true"
+REQUIRE_AUTH = "false"
+DEMO_RATE_LIMIT_PER_MIN = "12"

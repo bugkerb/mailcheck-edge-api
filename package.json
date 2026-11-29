@@ -1,0 +1,20 @@
+{
+  "name": "mailcheck-edge-api",
+  "version": "1.0.0",
+  "description": "Zero-proxy Edge Email Deliverability, Disposable, MX, SPF & DMARC Validator API on Cloudflare Workers.",
+  "type": "module",
+  "main": "src/worker.js",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "deploy:pages": "wrangler pages deploy public --project-name mailcheck-landing",
+    "gen:openapi": "node scripts/generate-openapi.mjs",
+    "test:unit": "node --test tests/unit.test.js",
+    "test:live": "node --test tests/live.test.js",
+    "test": "node --test tests/unit.test.js tests/live.test.js"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "wrangler": "^4.169.1"
+  }
+}
