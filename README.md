@@ -2,8 +2,8 @@
 
 > **Zero-proxy Cloudflare Edge API for Email Deliverability, Disposable Email Blocking & MX / SPF / DMARC Security Audits**
 >
-> **Live Sandbox:** https://mailcheck-landing.pages.dev
-> **Cloudflare Edge Worker:** https://mailcheck-edge-api.jiratthapol.workers.dev
+> **Live Sandbox & Worker:** https://mailcheck-edge-api.jiratthapol.workers.dev
+> **RapidAPI Hub ($0 / $9 / $29):** https://rapidapi.com/jiratthapol/api/mailcheck-email-disposable-mx-spf-dmarc-validator
 
 ## Endpoints
 
