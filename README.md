@@ -37,3 +37,27 @@ npm install
 npm test
 npm run dev
 ```
+
+---
+
+## Use via Claude, Cursor & AI Agents (MCP Server)
+
+Install our zero-dependency MCP server exposing all 3 Edge APIs (**CleanPage**, **MailCheck**, **NetIntel**) in 10 seconds:
+
+```json
+{
+  "mcpServers": {
+    "edge-intel": {
+      "command": "npx",
+      "args": ["-y", "github:bugkerb/edge-intel-mcp"],
+      "env": { "RAPIDAPI_KEY": "YOUR_RAPIDAPI_KEY" }
+    }
+  }
+}
+```
+
+- **MCP Server Repo:** https://github.com/bugkerb/edge-intel-mcp
+- **Companion Edge APIs on RapidAPI ($0 / $9 / $29):**
+  - [CleanPage (Web-to-Markdown, JSON-LD, Tech Stack)](https://rapidapi.com/jiratthapol/api/cleanpage-web-to-markdown-metadata-tech-stack)
+  - [MailCheck (Email Deliverability, Disposable, MX/SPF/DMARC)](https://rapidapi.com/jiratthapol/api/mailcheck-email-disposable-mx-spf-dmarc-validator)
+  - [NetIntel (RDAP WHOIS, IP Geolocation, Full DNS)](https://rapidapi.com/jiratthapol/api/netintel-whois-rdap-ip-geolocation-dns-lookup)
