@@ -30,6 +30,10 @@ curl -s -X POST "https://mailcheck-edge-api.jiratthapol.workers.dev/v1/validate/
   -d '{"emails":["hello@stripe.com","test@mailinator.com","user@gmial.com"]}'
 ```
 
+## n8n 1-Click Workflow
+
+Import [`examples/n8n-lead-validation.json`](./examples/n8n-lead-validation.json) into n8n and add your `X-RapidAPI-Key` to filter disposable emails and score leads automatically.
+
 ## Local Development & Tests
 
 ```bash

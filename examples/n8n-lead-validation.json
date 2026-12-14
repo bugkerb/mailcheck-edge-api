@@ -1,0 +1,52 @@
+{
+  "name": "MailCheck Edge API — Lead Email Validation & Disposable Blocker",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-trigger",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "values": {
+          "string": [{ "name": "email", "value": "hello@stripe.com" }]
+        }
+      },
+      "id": "set-email",
+      "name": "Set Lead Email",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 2,
+      "position": [440, 300]
+    },
+    {
+      "parameters": {
+        "url": "https://mailcheck-email-disposable-mx-spf-dmarc-validator.p.rapidapi.com/v1/validate",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [{ "name": "email", "value": "={{ $json.email }}" }]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "X-RapidAPI-Key", "value": "YOUR_RAPIDAPI_KEY" },
+            { "name": "X-RapidAPI-Host", "value": "mailcheck-email-disposable-mx-spf-dmarc-validator.p.rapidapi.com" }
+          ]
+        }
+      },
+      "id": "mailcheck-validate",
+      "name": "MailCheck Validate Email",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [680, 300]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": { "main": [[{ "node": "Set Lead Email", "type": "main", "index": 0 }]] },
+    "Set Lead Email": { "main": [[{ "node": "MailCheck Validate Email", "type": "main", "index": 0 }]] }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1" }
+}
